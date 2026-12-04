@@ -1,6 +1,6 @@
 # XOPT computational workspace
 
-The guide to this artifact is the root [README](../README.en.md), also available [in French](../README.md). Run every command from the repository root, not from this folder.
+The guide to this artifact is the root [README](../README.md). Run every command from the repository root, not from this folder.
 
 The default check validates the saved records against their fingerprints and then runs all the test suites:
 

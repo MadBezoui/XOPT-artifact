@@ -1,22 +1,22 @@
 > Protocol addendum after scientific review: all primary experiments are rerun with lower-bound stopping and qualified solver statuses. The matched literature comparison adds 84 paired queries (168 supplementary runs); see `external_comparison.md`. Exact-arithmetic theorems are distinguished from Float64 numerical validation.
 
-# Protocole exécuté
+# Executed protocol
 
-Les données réelles sont transformées en benchmarks semi-synthétiques, pas en modèles opérationnels validés.
+The real data are turned into semi-synthetic benchmarks, not into validated operational models.
 
-- Retail: toutes transactions positives à prix positif, hors annulations et codes non-produits; agrégation par semaine complète. Sélection de 30 références sur janvier–mars 2011 uniquement; expériences sur avril–novembre; normalisation par moyenne des 13 semaines de calibration.
-- NHS: Type 1 A&E attendances mensuelles 2024–25, 30 providers complets sélectionnés par volume d'avril. Évaluation à partir de mai, normalisation par avril. Charge utilisée dans un modèle hypothétique de mobilisation d'effectifs persistants; aucune attente de patients sur des mois, aucun modèle clinique ICU.
-- Coûts d'activation Uniforme[2,3] avec MersenneTwister(seed); coût de quantité 0.25, stockage 0.2 ou effectifs 0.5, rétention hospitalière 0.8; capacité 1.4 fois le maximum de demande agrégée de la fenêtre. Calibration capacité sur horizon complet: benchmark déterministe, pas prévision hors-échantillon.
-- Foil: inverser un bit de la solution nominale; item et période choisis déterministement avant résolution de l'explication. Aucune sélection a posteriori de foils faciles.
-- Coûts modifiables de ±80%; parcimonie temporelle 0.01 par période, somme relative L1 et budget de périodes. Marge forte 0.02 par défaut. Epsilon additif, non appelé relatif.
-- Méthodes: CCG global; multicut (3 motifs max/itération); énumération intégrale de motifs et LP de recours pour petits cas. Aucun solveur de la littérature n'est prétendu reproduit.
-- Correction: 40 exécutions, 2 familles × 5 seeds × 2 régimes × 2 méthodes, I=2,T=4, 30 s/méthode.
-- Comparaison principale: 120 exécutions, 2 familles × 3 tailles × 5 seeds × 2 régimes × 2 méthodes; tailles (1,4),(2,6),(3,8); 15 s/méthode.
-- Sensibilité: 72 exécutions, 2 familles × 4 seeds × budgets K={1,2,6} × régimes faible/epsilon=.1/fort gamma=.1; 15 s.
-- Échelle: 36 exécutions, 2 familles × tailles (5,8),(5,11),(10,11) × 3 seeds × 2 régimes; 20 s.
-- Capacités: 16 exécutions, 2 familles × 4 seeds × 2 régimes; menu nominal + hausse de 25% sur chacune des six périodes, K=3, limite totale 30 s.
-- Précompilation et warmup exclus; temps de construction et de tous les sous-problèmes inclus, oracle de validation indépendant exclu et signalé. HiGHS utilise un seul thread. Ordre des jobs permuté avec seed 20261016; machine partagée, absence de répétitions de chronométrage explicitée.
-- Statuts timeouts, infaisables et non certifiés conservés. Temps moyens sur certifiés accompagnés du dénominateur; statistiques appariées seulement sur intersection explicitée. Agrégation descriptive; pas de test iid trompeur sur fenêtres partageant les données.
-- Les programmes interrompent et enregistrent un statut inconnu/limite de temps; ils ne convertissent pas un échec de solveur en certificat d'infaisabilité.
+- Retail: all positive transactions at a positive price, excluding cancellations and non-product codes, aggregated by complete week. 30 products are selected on January to March 2011 only, experiments run on April to November, and each series is normalized by its mean over the 13 calibration weeks.
+- NHS: monthly Type 1 A&E attendances 2024–25, 30 complete providers selected by April volume. Evaluation starts in May, with normalization by April. The load feeds a hypothetical model of persistent staff mobilization. There is no patient waiting across months and no clinical ICU model.
+- Activation costs Uniform[2,3] with MersenneTwister(seed). Quantity cost 0.25, storage 0.2 or staffing 0.5, hospital retention 0.8. Capacity is 1.4 times the maximum aggregated demand of the window. Capacity is calibrated on the full horizon: this is a deterministic benchmark, not an out-of-sample forecast.
+- Foil: flip one bit of the nominal solution. The item and the period are chosen deterministically before the explanation is solved. Easy foils are never selected after the fact.
+- Editable costs within ±80%. Temporal sparsity 0.01 per period, relative L1 sum and period budget. Strong margin 0.02 by default. Epsilon is additive and is not called relative.
+- Methods: global CCG, multicut (at most 3 patterns per iteration), full pattern enumeration with recourse LPs for small cases. No solver from the literature is claimed to be reproduced.
+- Correction: 40 runs, 2 families × 5 seeds × 2 regimes × 2 methods, I=2, T=4, 30 s per method.
+- Main comparison: 120 runs, 2 families × 3 sizes × 5 seeds × 2 regimes × 2 methods, sizes (1,4), (2,6), (3,8), 15 s per method.
+- Sensitivity: 72 runs, 2 families × 4 seeds × budgets K={1,2,6} × regimes weak, epsilon=.1 and strong gamma=.1, 15 s.
+- Scale: 36 runs, 2 families × sizes (5,8), (5,11), (10,11) × 3 seeds × 2 regimes, 20 s.
+- Capacities: 16 runs, 2 families × 4 seeds × 2 regimes. The menu holds the nominal capacity and a 25% increase in each of the six periods, K=3, total limit 30 s.
+- Precompilation and warmup are excluded. Model building and all subproblem times are included. The independent validation oracle is excluded and reported separately. HiGHS uses one thread. The job order is permuted with seed 20261016. The machine is shared, and the absence of repeated timings is stated.
+- Timeouts, infeasible and uncertified statuses are kept. Mean times over certified runs come with their denominator, and paired statistics are computed only on an explicit intersection. Aggregation is descriptive, with no misleading iid test on windows that share data.
+- The programs stop and record an unknown or time-limit status. They never turn a solver failure into an infeasibility certificate.
 
-Extensions exécutées : 12 horizons longs retail (5,24)/(10,32), 24 foils à deux littéraux, 108 baselines à une coordonnée et 50 rayons de stabilité. La baseline et les rayons sont analysés séparément des 320 runs principaux. Le warmup initial porte sur le mode faible ; des compilations de branches peuvent subsister dans les premiers timings forts.
+Executed extensions: 12 long retail horizons (5,24) and (10,32), 24 two-literal foils, 108 one-coordinate baselines and 50 stability radii. The baseline and the radii are analyzed separately from the 320 main runs. The initial warmup uses the weak mode, so some branch compilations may remain in the first strong timings.

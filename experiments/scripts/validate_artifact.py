@@ -165,7 +165,7 @@ def validate(root):
     root = Path(root).resolve()
     correction_history = verify_correction_history(root)
     names = {p.name for p in root.iterdir() if not p.name.startswith('.')}
-    require({"data", "experiments"} <= names <= {"article", "data", "experiments", "README.md", "README.en.md", "CITATION.cff"},
+    require({"data", "experiments"} <= names <= {"article", "data", "experiments", "README.md", "CITATION.cff"},
             f"Unexpected root content: {sorted(names)}")
     downloads = json.loads((root/"data/metadata/downloads.json").read_text())
     for item in downloads:

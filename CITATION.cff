@@ -7,8 +7,8 @@ authors:
     given-names: "Madani"
     orcid: "https://orcid.org/0000-0002-8342-7039"
 version: "1.0.4"
-repository-code: "https://github.com/MadBezoui/XOPT-artifact"
-url: "https://github.com/MadBezoui/XOPT-artifact"
+repository-code: "https://github.com/MadBezoui/Counterfactuals_Planning"
+url: "https://github.com/MadBezoui/Counterfactuals_Planning"
 license: MIT
 abstract: >-
   Julia implementation, datasets and computational records accompanying the

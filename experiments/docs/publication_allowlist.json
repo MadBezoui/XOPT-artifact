@@ -6,7 +6,6 @@
     ".gitignore",
     ".zenodo.json",
     "CITATION.cff",
-    "README.en.md",
     "README.md",
     "data/README.md",
     "data/metadata/downloads.json",
