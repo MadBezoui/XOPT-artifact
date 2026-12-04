@@ -1,6 +1,6 @@
 # XOPT: constraint generation for temporal counterfactuals in mixed-integer planning
 
-This repository holds the code, data and computational records of the paper "Constraint generation for temporal counterfactuals in mixed-integer planning" by Madani Bezoui. It is version 1.0.4 of the research artifact, archived on Zenodo under the concept DOI [10.5281/zenodo.23458561](https://doi.org/10.5281/zenodo.23458561).
+This repository holds the code, data and computational records of the paper "Constraint generation for temporal counterfactuals in mixed-integer planning" by Madani Bezoui. It is version 1.0.4 of the research artifact, archived on Zenodo under the concept DOI [10.5281/zenodo.24841115](https://doi.org/10.5281/zenodo.24841115).
 
 XOPT looks for the cheapest bounded changes of costs and capacities that make a preferred property of a plan optimal, in planning models with binary activations and continuous recourse. Budgets limit how many parameters and how many periods an explanation may edit.
 

@@ -7,6 +7,7 @@ authors:
     given-names: "Madani"
     orcid: "https://orcid.org/0000-0002-8342-7039"
 version: "1.0.4"
+doi: "10.5281/zenodo.24841115"
 repository-code: "https://github.com/MadBezoui/Counterfactuals_Planning"
 url: "https://github.com/MadBezoui/Counterfactuals_Planning"
 license: MIT
