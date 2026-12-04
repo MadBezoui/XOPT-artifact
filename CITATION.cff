@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+type: software
+title: "XOPT: code, data and experiments"
+authors:
+  - family-names: "Bezoui"
+    given-names: "Madani"
+    orcid: "https://orcid.org/0000-0002-8342-7039"
+version: "1.0.4"
+repository-code: "https://github.com/MadBezoui/XOPT-artifact"
+url: "https://github.com/MadBezoui/XOPT-artifact"
+license: MIT
+abstract: >-
+  Julia implementation, datasets and computational records accompanying the
+  paper "Constraint generation for temporal counterfactuals in mixed-integer
+  planning".
+
+references:
+  - type: software
+    title: "XOPT v1.0.3: Research Artifact — Code, Data, and Experiments"
+    authors:
+      - family-names: "Bezoui"
+        given-names: "Madani"
+    version: "1.0.3"
+    doi: "10.5281/zenodo.24294154"
+  - type: software
+    title: "XOPT v1.0.2: historical published research artifact"
+    authors:
+      - family-names: "Bezoui"
+        given-names: "Madani"
+    version: "1.0.2"
+    doi: "10.5281/zenodo.23627564"
+  - type: software
+    title: "XOPT v1.0.1: original research artifact"
+    authors:
+      - family-names: "Bezoui"
+        given-names: "Madani"
+    version: "1.0.1"
+    doi: "10.5281/zenodo.23472314"
